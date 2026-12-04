@@ -11,30 +11,7 @@
           "@type": "dht.node",
           "id": {
             "@type": "pub.ed25519",
-            "key": "wfeBtP9zlqnRz9IVd9UrO7Hypep1GeuHo1VwF/956ic="
-          },
-          "addr_list": {
-            "@type": "adnl.addressList",
-            "addrs": [
-              {
-                "@type": "adnl.address.udp",
-                "ip": -1594103752,
-                "port": 30300
-              }
-            ],
-            "version": 0,
-            "reinit_date": 0,
-            "priority": 0,
-            "expire_at": 0
-          },
-          "version": -1,
-          "signature": "zyRqN7tDlslIJlpyqxK6L4hxy9sNKfB06L4IBryEoqzvULkHVLvqH8wh5rZs9++/W/Gys3PcwED8NQer9Qe9AA=="
-        },
-        {
-          "@type": "dht.node",
-          "id": {
-            "@type": "pub.ed25519",
-            "key": "x+mVSzy7qfHbEbhTt5u7+fKrnzcUgCi2ZkOeb2niZxs="
+            "key": "bG5mPda7UngaqmG79+TssTwMMfQcAlvMe1n9SnSXZSs="
           },
           "addr_list": {
             "@type": "adnl.addressList",
@@ -51,7 +28,30 @@
             "expire_at": 0
           },
           "version": -1,
-          "signature": "KJdiwisRNTsjZCB8Rmwgxn6fW/IFv+ziP5RBPYwmSep8gzGWWll2Ue9kRgSKdkX7bB6smzIiCQYoiV+u+tkSBw=="
+          "signature": "Zyy4D3FVoeZx7F3MZDfUBsFYYjr9h9tBrufjPwp/9WvFhY0+X0HX2evttZm4XdL+VtYrsa37zvtqBUL2CU8tCg=="
+        },
+        {
+          "@type": "dht.node",
+          "id": {
+            "@type": "pub.ed25519",
+            "key": "thPyMGvZuCLe51EcIeuSrARhypbWmxOGVAL9AGmljdE="
+          },
+          "addr_list": {
+            "@type": "adnl.addressList",
+            "addrs": [
+              {
+                "@type": "adnl.address.udp",
+                "ip": -1557371960,
+                "port": 30300
+              }
+            ],
+            "version": 0,
+            "reinit_date": 0,
+            "priority": 0,
+            "expire_at": 0
+          },
+          "version": -1,
+          "signature": "TOUMA90jFHE6bV3OCR2oLnvOaMooRejQ4OMVkrD/49iJRrx5deMk64/cwP8F1K1ZC7M0vLZYpjNP5hRnPlORCg=="
         }
       ]
     }
@@ -62,8 +62,8 @@
       "workchain": -1,
       "shard": -9223372036854775808,
       "seqno": 0,
-      "root_hash": "/2BFnLilFwhUgpCvoW/U34DRZ3W/PBM5IUam0bVmLVc=",
-      "file_hash": "OzdN9evRg2jUvw6zdHBHcdr42s2FF1YF87/Rx6kioDk="
+      "root_hash": "c676p9Csnd4a0YQ4/JWP/Ii6157AZmsZ4ND63LQdzd4=",
+      "file_hash": "FEKbR59YbDmlpf0sQ1rG9RWcE7ByUw/jngGXHokLWK0="
     },
     "hardforks": []
   }
