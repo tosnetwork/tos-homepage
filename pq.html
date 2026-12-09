@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="TOS post-quantum security: ML-DSA-44 today, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta name="theme-color" content="#0d1d29" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="TOS post-quantum security: ML-DSA-44 today, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta property="og:url" content="https://tos.network/pq" />
     <meta property="og:image" content="https://tos.network/img/800x800.png" />
@@ -28,7 +28,7 @@
     />
     <meta
       name="twitter:description"
-      content="TOS post-quantum security: ML-DSA-44 today, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta name="twitter:image" content="https://tos.network/img/800x800.png" />
     <title>TOS Blockchain | Post-Quantum Security</title>
@@ -51,7 +51,7 @@
         "@type": "WebPage",
         "name": "TOS Blockchain | Post-Quantum Security",
         "url": "https://tos.network/pq",
-        "description": "TOS post-quantum security: ML-DSA-44 today, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes.",
+        "description": "TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "TOS Blockchain",
@@ -201,7 +201,7 @@
               Secure the authority<br />that secures the chain.
             </h1>
             <p data-i18n="security.d" class="chain-lede">
-              TOS implements ML-DSA-44 validator signatures today. Its
+              TOS implements ML-DSA-44 and ML-DSA-87 validator signatures. Its
               algorithm-tagged consensus format separates validator identity
               from signing keys, providing a foundation for future PQ algorithm
               upgrades.
@@ -227,7 +227,7 @@
               Post-quantum validators<br />from canonical genesis.
             </h2>
             <p data-i18n="security.genesis.d">
-              The canonical generator selects protocol version 18, four equally
+              The canonical generator selects protocol version 16, four equally
               weighted PQ validators, and ML-DSA-44 algorithm ID 1. Public
               identities enter through validator-pq.pub; private keys remain
               with operators. The generator rejects the legacy classical
@@ -259,8 +259,9 @@
               Post-quantum today.<br />Cryptographically adaptable over time.
             </h2>
             <p data-i18n="security.agility.d">
-              ML-DSA-44 is the current signature suite, not a permanent
-              commitment to one algorithm. Validator descriptors and signatures
+              ML-DSA-44 is the default signature suite and ML-DSA-87 is
+              implemented beside it; neither is a permanent commitment to one
+              algorithm. Validator descriptors and signatures
               carry an explicit algorithm ID; a stable validator identity is
               separate from the key ID, which binds the algorithm and public
               key. This design gives TOS a foundation for evolving its
@@ -277,8 +278,9 @@
               <p data-i18n="security.agility.review.d">
                 A new PQ signature scheme needs an admitted algorithm ID,
                 verification support, and tested key, signature, and certificate
-                limits. Today, only ML-DSA-44 is admitted; unknown algorithms
-                are rejected.
+                limits. ML-DSA-44 is admitted by default; ML-DSA-87 is
+                implemented and is admitted by governance policy from protocol
+                version 17. Unknown algorithms are rejected.
               </p>
             </article>
             <article class="chain-card">
@@ -482,7 +484,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/i18n.js?v=20261003c"></script>
+    <script src="js/i18n.js?v=20261210a"></script>
     <script src="js/lang-switcher.js?v=20260805a"></script>
     <script src="js/blockchain.js?v=20261003a"></script>
   </body>
