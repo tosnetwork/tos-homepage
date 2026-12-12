@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44, ML-DSA-65 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta name="theme-color" content="#0d1d29" />
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44, ML-DSA-65 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta property="og:url" content="https://tos.network/pq" />
     <meta property="og:image" content="https://tos.network/img/800x800.png" />
@@ -28,7 +28,7 @@
     />
     <meta
       name="twitter:description"
-      content="TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
+      content="TOS post-quantum security: ML-DSA-44, ML-DSA-65 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes."
     />
     <meta name="twitter:image" content="https://tos.network/img/800x800.png" />
     <title>TOS Blockchain | Post-Quantum Security</title>
@@ -51,7 +51,7 @@
         "@type": "WebPage",
         "name": "TOS Blockchain | Post-Quantum Security",
         "url": "https://tos.network/pq",
-        "description": "TOS post-quantum security: ML-DSA-44 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes.",
+        "description": "TOS post-quantum security: ML-DSA-44, ML-DSA-65 and ML-DSA-87, algorithm-tagged validator credentials, and a foundation for future PQ upgrades through coordinated protocol changes.",
         "isPartOf": {
           "@type": "WebSite",
           "name": "TOS Blockchain",
@@ -201,7 +201,8 @@
               Secure the authority<br />that secures the chain.
             </h1>
             <p data-i18n="security.d" class="chain-lede">
-              TOS implements ML-DSA-44 and ML-DSA-87 validator signatures. Its
+              TOS implements ML-DSA-44, ML-DSA-65 and ML-DSA-87 validator
+              signatures. Its
               algorithm-tagged consensus format separates validator identity
               from signing keys, providing a foundation for future PQ algorithm
               upgrades.
@@ -255,13 +256,60 @@
       <section class="chain-section">
         <div class="shell">
           <div class="chain-section-head">
+            <h2 data-i18n="security.suites.h">
+              Three ML-DSA security levels.<br />One governed admission policy.
+            </h2>
+            <p data-i18n="security.suites.d">
+              FIPS 204 defines ML-DSA at three security categories, and TOS
+              implements all three for validator consensus. ConfigParam 49
+              lists the suites a network admits. Each validator descriptor
+              records its own suite, so one committee can mix suites and every
+              certificate signature is verified with its signer's suite. The
+              December 2026 public testnet runs protocol version 16 and admits
+              ML-DSA-44 only.
+            </p>
+          </div>
+          <div class="chain-card-grid">
+            <article class="chain-card">
+              <span class="chain-card-number">ID 1</span>
+              <h3>ML-DSA-44</h3>
+              <p data-i18n="security.suites.44">
+                NIST security category 2. 1,312-byte public key, 2,420-byte
+                signature. Admitted by default and used by the canonical
+                genesis.
+              </p>
+            </article>
+            <article class="chain-card">
+              <span class="chain-card-number">ID 6</span>
+              <h3>ML-DSA-65</h3>
+              <p data-i18n="security.suites.65">
+                NIST security category 3. 1,952-byte public key, 3,309-byte
+                signature. Implemented; admitted by governance policy from
+                protocol version 17.
+              </p>
+            </article>
+            <article class="chain-card">
+              <span class="chain-card-number">ID 5</span>
+              <h3>ML-DSA-87</h3>
+              <p data-i18n="security.suites.87">
+                NIST security category 5. 2,592-byte public key, 4,627-byte
+                signature. Implemented; admitted by governance policy from
+                protocol version 17.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="chain-section">
+        <div class="shell">
+          <div class="chain-section-head">
             <h2 data-i18n="security.agility.h">
               Post-quantum today.<br />Cryptographically adaptable over time.
             </h2>
             <p data-i18n="security.agility.d">
-              ML-DSA-44 is the default signature suite and ML-DSA-87 is
-              implemented beside it; neither is a permanent commitment to one
-              algorithm. Validator descriptors and signatures
+              ML-DSA-44 is the default signature suite; ML-DSA-65 and
+              ML-DSA-87 are implemented beside it. None is a permanent
+              commitment to one algorithm. Validator descriptors and signatures
               carry an explicit algorithm ID; a stable validator identity is
               separate from the key ID, which binds the algorithm and public
               key. This design gives TOS a foundation for evolving its
@@ -278,9 +326,9 @@
               <p data-i18n="security.agility.review.d">
                 A new PQ signature scheme needs an admitted algorithm ID,
                 verification support, and tested key, signature, and certificate
-                limits. ML-DSA-44 is admitted by default; ML-DSA-87 is
-                implemented and is admitted by governance policy from protocol
-                version 17. Unknown algorithms are rejected.
+                limits. ML-DSA-44 is admitted by default; ML-DSA-65 and
+                ML-DSA-87 are implemented and are admitted by governance policy
+                from protocol version 17. Unknown algorithms are rejected.
               </p>
             </article>
             <article class="chain-card">
@@ -291,7 +339,8 @@
                 and validate the transition on testnet. Stable validator
                 identity is separate from replaceable signing credentials;
                 algorithm migration must preserve the protocol’s authorization
-                rules.
+                rules. Operators keep their staking accounts and rotate
+                consensus keys at election boundaries.
               </p>
             </article>
             <article class="chain-card">
@@ -301,7 +350,9 @@
                 Coordinate a protocol upgrade so validators apply the same
                 verification rules at the activation boundary. Adopting another
                 PQ algorithm is a network upgrade, rather than an individual
-                validator’s runtime preference.
+                validator’s runtime preference. Retiring a suite first freezes
+                new registrations, and historical proofs remain verifiable
+                under the validator sets that signed them.
               </p>
             </article>
           </div>
@@ -321,6 +372,13 @@
               target="_blank"
               rel="noopener"
               ><span data-i18n="ref.upgrade">Protocol upgrade process</span>
+              ↗</a
+            ><a
+              class="text-link"
+              href="https://github.com/tosnetwork/tos/blob/main/doc/GlobalVersions.md#version-17-ml-dsa-87-validator-signatures"
+              target="_blank"
+              rel="noopener"
+              ><span data-i18n="ref.v17">Version 17 and suite admission</span>
               ↗</a
             >
           </div>
@@ -484,7 +542,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/i18n.js?v=20261210a"></script>
+    <script src="js/i18n.js?v=20261212a"></script>
     <script src="js/lang-switcher.js?v=20260805a"></script>
     <script src="js/blockchain.js?v=20261003a"></script>
   </body>
